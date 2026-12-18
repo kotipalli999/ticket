@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYETICET - Your Complete Travel Partner</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0b3c91;
+            --dark-blue: #072659;
+            --sky-blue: #e0f2fe;
+            --accent-yellow: #ffd700;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Top Header / Navbar */
+        header {
+            background: linear-gradient(135deg, #072659 0%, #0b3c91 100%);
+            color: var(--white);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo-text h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .logo-text span {
+            font-size: 10px;
+            color: var(--accent-yellow);
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-yellow);
+        }
+
+        .header-cta {
+            background: var(--accent-yellow);
+            color: var(--dark-blue);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+
+        .header-cta:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(180deg, #0b3c91 0%, #1d70b8 60%, #e0f2fe 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 46px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--white);
+            text-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent-yellow);
+            margin-top: 5px;
+        }
+
+        .hero .tagline {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            margin: 12px 0 5px;
+            color: #fff;
+        }
+
+        .hero .complete-partner {
+            font-style: italic;
+            font-size: 16px;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 15px;
+        }
+
+        .btn-primary {
+            background: var(--accent-yellow);
+            color: var(--dark-blue);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #ffea70;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Landmarks Strip */
+        .landmarks {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 40px;
+            margin-top: 30px;
+            opacity: 0.9;
+            flex-wrap: wrap;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 40px 5% 60px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            color: var(--primary-blue);
+            font-weight: 800;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(11, 60, 145, 0.18);
+        }
+
+        .card-img {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-banner {
+            padding: 10px 15px;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-body {
+            padding: 15px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-body p {
+            font-size: 14px;
+            color: #334155;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .book-trigger {
+            background: #f1f5f9;
+            color: var(--primary-blue);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+            align-self: center;
+        }
+
+        .service-card:hover .book-trigger {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Specific Card Colors matching poster */
+        .bg-flight { background: linear-gradient(90deg, #1e3a8a, #2563eb); }
+        .bg-hotel { background: linear-gradient(90deg, #6b21a8, #9333ea); }
+        .bg-bus { background: linear-gradient(90deg, #15803d, #22c55e); }
+        .bg-train { background: linear-gradient(90deg, #c2410c, #f97316); }
+        .bg-rail { background: linear-gradient(90deg, #0f766e, #14b8a6); }
+        .bg-activities { background: linear-gradient(90deg, #be123c, #e11d48); }
+        .bg-holiday { background: linear-gradient(90deg, #15803d, #4ade80); }
+        .bg-arabian { background: linear-gradient(90deg, #581c87, #7e22ce); }
+        .bg-cruise { background: linear-gradient(90deg, #0369a1, #0ea5e9); }
+
+        /* Features Strip */
+        .features-strip {
+            background: var(--white);
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 15px;
+        }
+
+        .feature-item i {
+            font-size: 24px;
+            color: #1d4ed8;
+        }
+
+        /* Visa & Insurance Banner */
+        .visa-insurance {
+            max-width: 1280px;
+            margin: 30px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .vi-card {
+            border-radius: 14px;
+            padding: 22px;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        }
+
+        .vi-card.visa {
+            background: linear-gradient(135deg, #0b3c91, #1d4ed8);
+        }
+
+        .vi-card.insurance {
+            background: linear-gradient(135deg, #15803d, #16a34a);
+        }
+
+        .vi-info h4 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .vi-info p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .vi-card i {
+            font-size: 42px;
+            opacity: 0.85;
+        }
+
+        /* Booking Form Section */
+        .booking-section {
+            background: linear-gradient(135deg, #072659 0%, #0b3c91 100%);
+            padding: 60px 5%;
+            color: var(--white);
+        }
+
+        .booking-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .booking-container h3 {
+            text-align: center;
+            font-size: 28px;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--accent-yellow);
+            margin-bottom: 8px;
+        }
+
+        .booking-container p.form-sub {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.95);
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-yellow);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+        }
+
+        .whatsapp-submit-btn {
+            grid-column: 1 / -1;
+            background: #25D366;
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .whatsapp-submit-btn:hover {
+            background: #1ebe57;
+            transform: translateY(-2px);
+        }
+
+        /* Contact / Footer */
+        footer {
+            background: #051c42;
+            color: var(--white);
+            padding-top: 40px;
+        }
+
+        .footer-contact {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 5% 35px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .contact-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .contact-box i {
+            font-size: 22px;
+            color: var(--accent-yellow);
+            margin-top: 4px;
+        }
+
+        .contact-box h4 {
+            font-size: 16px;
+            color: var(--accent-yellow);
+            margin-bottom: 4px;
+        }
+
+        .contact-box p, .contact-box a {
+            font-size: 14px;
+            color: #e2e8f0;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            background: var(--accent-yellow);
+            color: var(--dark-blue);
+            text-align: center;
+            padding: 14px 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.5);
+            text-decoration: none;
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            .hero h2 {
+                font-size: 34px;
+            }
+            .hero .tagline {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fa-solid fa-plane-departure"></i></div>
+            <div class="logo-text">
+                <h1>BYETICET</h1>
+                <span>First - last mile connectivity</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#booking">Book Ticket</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#booking" class="header-cta"><i class="fa-solid fa-ticket"></i> Book Now</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h2>BYETICET</h2>
+        <div class="subtitle">First - last mile connectivity</div>
+        <div class="tagline">Plan • Book • Travel • Explore</div>
+        <div class="complete-partner">Your Complete Travel Partner...</div>
+        
+        <div class="hero-buttons">
+            <a href="#booking" class="btn-primary"><i class="fa-solid fa-plane"></i> Book Your Ticket</a>
+            <a href="#services" class="btn-secondary"><i class="fa-solid fa-compass"></i> Explore Services</a>
+        </div>
+
+        <div class="landmarks">
+            <span title="Paris">🗼</span>
+            <span title="Rome">🏛️</span>
+            <span title="India">🕌</span>
+            <span title="London">🕰️</span>
+            <span title="New York">🗽</span>
+            <span title="Sydney">🏤</span>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="services-section" id="services">
+        <div class="section-title">
+            <h3>Our Travel & Ticketing Services</h3>
+            <p>Select any service below to book directly via WhatsApp</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- 1. Flight Booking -->
+            <div class="service-card" onclick="selectService('Flight Booking')">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-banner bg-flight"><i class="fa-solid fa-plane"></i> Flight Booking</div>
+                <div class="card-body">
+                    <p>Book Flights at Best Prices</p>
+                    <button class="book-trigger">Book Flight →</button>
+                </div>
+            </div>
+
+            <!-- 2. Hotel Booking -->
+            <div class="service-card" onclick="selectService('Hotel Booking')">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-banner bg-hotel"><i class="fa-solid fa-bed"></i> Hotel Booking</div>
+                <div class="card-body">
+                    <p>Stay Comfortably Anywhere</p>
+                    <button class="book-trigger">Book Hotel →</button>
+                </div>
+            </div>
+
+            <!-- 3. Bus Booking -->
+            <div class="service-card" onclick="selectService('Bus Booking')">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-banner bg-bus"><i class="fa-solid fa-bus"></i> Bus Booking</div>
+                <div class="card-body">
+                    <p>Travel by Bus with Ease</p>
+                    <button class="book-trigger">Book Bus →</button>
+                </div>
+            </div>
+
+            <!-- 4. Train Booking -->
+            <div class="service-card" onclick="selectService('Train Booking')">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-banner bg-train"><i class="fa-solid fa-train"></i> Train Booking</div>
+                <div class="card-body">
+                    <p>Book Trains in Seconds</p>
+                    <button class="book-trigger">Book Train →</button>
+                </div>
+            </div>
+
+            <!-- 5. Rail Tourism -->
+            <div class="service-card" onclick="selectService('Rail Tourism')">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-banner bg-rail"><i class="fa-solid fa-mountain-sun"></i> Rail Tourism</div>
+                <div class="card-body">
+                    <p>Explore Scenic Rail Journeys</p>
+                    <button class="book-trigger">Explore Rail →</button>
+                </div>
+            </div>
+
+            <!-- 6. Activities -->
+            <div class="service-card" onclick="selectService('Activities')">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-banner bg-activities"><i class="fa-solid fa-parachute-box"></i> Activities</div>
+                <div class="card-body">
+                    <p>Discover Exciting Activities</p>
+                    <button class="book-trigger">Book Activity →</button>
+                </div>
+            </div>
+
+            <!-- 7. Holiday Packages -->
+            <div class="service-card" onclick="selectService('Holiday Packages')">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-banner bg-holiday"><i class="fa-solid fa-umbrella-beach"></i> Holiday Packages</div>
+                <div class="card-body">
+                    <p>Curated Holidays for Every Traveler</p>
+                    <button class="book-trigger">Book Holiday →</button>
+                </div>
+            </div>
+
+            <!-- 8. Arabian Journey -->
+            <div class="service-card" onclick="selectService('Arabian Journey')">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-banner bg-arabian"><i class="fa-solid fa-person-hiking"></i> Arabian Journey</div>
+                <div class="card-body">
+                    <p>Experience the Arabian Magic</p>
+                    <button class="book-trigger">Book Arabian →</button>
+                </div>
+            </div>
+
+            <!-- 9. Cruise -->
+            <div class="service-card" onclick="selectService('Cruise')">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-banner bg-cruise"><i class="fa-solid fa-ship"></i> Cruise</div>
+                <div class="card-body">
+                    <p>Sail into New Destinations</p>
+                    <button class="book-trigger">Book Cruise →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <div class="features-strip">
+        <div class="feature-item"><i class="fa-solid fa-headset"></i> 24/7 Support</div>
+        <div class="feature-item"><i class="fa-solid fa-shield-halved"></i> Secure Transactions</div>
+        <div class="feature-item"><i class="fa-solid fa-tags"></i> Best Prices</div>
+        <div class="feature-item"><i class="fa-solid fa-hand-pointer"></i> Easy Booking</div>
+        <div class="feature-item" style="font-family:'Dancing Script', cursive; font-size:20px;">Travel Smarter... Go Further... ✈️</div>
+    </div>
+
+    <!-- Visa & Insurance Cards -->
+    <div class="visa-insurance">
+        <div class="vi-card visa">
+            <div class="vi-info">
+                <h4><i class="fa-solid fa-passport"></i> Visa Assistance</h4>
+                <p>Hassle-Free Visa Assistance</p>
+            </div>
+            <i class="fa-solid fa-globe"></i>
+        </div>
+        <div class="vi-card insurance">
+            <div class="vi-info">
+                <h4><i class="fa-solid fa-shield-heart"></i> Travel Insurance</h4>
+                <p>Travel Worry-Free</p>
+            </div>
+            <i class="fa-solid fa-check-double"></i>
+        </div>
+    </div>
+
+    <!-- Booking Form Section -->
+    <section class="booking-section" id="booking">
+        <div class="booking-container">
+            <h3>Book Your Ticket Now</h3>
+            <p class="form-sub">Fill out the details below and send your booking directly to our WhatsApp!</p>
+
+            <form class="booking-form" id="ticketForm" onsubmit="handleBooking(event)">
+                <div class="form-group">
+                    <label for="serviceType">Select Service *</label>
+                    <select id="serviceType" required>
+                        <option value="Flight Booking">Flight Booking</option>
+                        <option value="Hotel Booking">Hotel Booking</option>
+                        <option value="Bus Booking">Bus Booking</option>
+                        <option value="Train Booking">Train Booking</option>
+                        <option value="Rail Tourism">Rail Tourism</option>
+                        <option value="Activities">Activities</option>
+                        <option value="Holiday Packages">Holiday Packages</option>
+                        <option value="Arabian Journey">Arabian Journey</option>
+                        <option value="Cruise">Cruise</option>
+                        <option value="Visa Assistance">Visa Assistance</option>
+                        <option value="Travel Insurance">Travel Insurance</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number *</label>
+                    <input type="tel" id="phone" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10,12}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fromCity">From / Pickup Location *</label>
+                    <input type="text" id="fromCity" placeholder="e.g., Rajahmundry / Hyderabad" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="toCity">To / Destination *</label>
+                    <input type="text" id="toCity" placeholder="e.g., Delhi / Goa / Dubai" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="travelDate">Travel Date *</label>
+                    <input type="date" id="travelDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="passengers">Number of Passengers / Guests *</label>
+                    <input type="number" id="passengers" min="1" value="1" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="notes">Additional Details / Return Date / Class / Preferences</label>
+                    <textarea id="notes" rows="2" placeholder="E.g., Return date, AC class, meal preference, budget range..."></textarea>
+                </div>
+
+                <button type="submit" class="whatsapp-submit-btn">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 22px;"></i> Send Booking to WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer & Contact Info -->
+    <footer id="contact">
+        <div class="footer-contact">
+            <div class="contact-box">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <h4>Email Us</h4>
+                    <a href="mailto:Byeticet@gmail.com">Byeticet@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <i class="fa-solid fa-phone-volume"></i>
+                <div>
+                    <h4>Call / WhatsApp</h4>
+                    <p>
+                        <a href="tel:+919515775675">+91 95157 75675</a><br>
+                        <a href="tel:+918008705397">+91 80087 05397</a><br>
+                        <a href="tel:+918985729577">+91 89857 29577</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h4>Office Address</h4>
+                    <p>4-125/A, New Butchampeta,<br>Korukonda Mandal,<br>East Godavari District,<br>Andhra Pradesh</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            Book with BYETICET – Your Journey, Our Priority! ✈️
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919515775675?text=Hello%20BYETICET,%20I%20want%20to%20enquire%20about%20a%20ticket%20booking." 
+       class="floating-wa" target="_blank" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Replace this with your WhatsApp number including country code (91 for India)
+        const WHATSAPP_NUMBER = "919515775675";
+
+        // Pre-select service when user clicks on any service card
+        function selectService(serviceName) {
+            const serviceDropdown = document.getElementById('serviceType');
+            serviceDropdown.value = serviceName;
+            
+            // Scroll smoothly to the booking form
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+
+            // Highlight effect on form
+            const container = document.querySelector('.booking-container');
+            container.style.transition = 'box-shadow 0.3s';
+            container.style.boxShadow = '0 0 25px rgba(255, 215, 0, 0.8)';
+            setTimeout(() => {
+                container.style.boxShadow = '0 15px 35px rgba(0,0,0,0.3)';
+            }, 1200);
+        }
+
+        // Handle Booking Form Submission and Redirect to WhatsApp
+        function handleBooking(event) {
+            event.preventDefault();
+
+            // Get form values
+            const service = document.getElementById('serviceType').value;
+            const name = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const fromCity = document.getElementById('fromCity').value.trim();
+            const toCity = document.getElementById('toCity').value.trim();
+            const travelDate = document.getElementById('travelDate').value;
+            const passengers = document.getElementById('passengers').value;
+            const notes = document.getElementById('notes').value.trim();
+
+            // Build WhatsApp message
+            let message = `*New Ticket Booking Request - BYETICET*%0A`;
+            message += `----------------------------------%0A`;
+            message += `*Service:* ${encodeURIComponent(service)}%0A`;
+            message += `*Name:* ${encodeURIComponent(name)}%0A`;
+            message += `*Mobile:* ${encodeURIComponent(phone)}%0A`;
+            message += `*From:* ${encodeURIComponent(fromCity)}%0A`;
+            message += `*To:* ${encodeURIComponent(toCity)}%0A`;
+            message += `*Travel Date:* ${encodeURIComponent(travelDate)}%0A`;
+            message += `*Passengers/Guests:* ${encodeURIComponent(passengers)}%0A`;
+            
+            if (notes) {
+                message += `*Additional Details:* ${encodeURIComponent(notes)}%0A`;
+            }
+            
+            message += `----------------------------------%0A`;
+            message += `Please confirm my booking and share the price details.`;
+
+            // Create WhatsApp URL
+            const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+            // Open WhatsApp in new tab
+            window.open(whatsappURL, '_blank');
+
+            // Reset form after slight delay
+            setTimeout(() => {
+                document.getElementById('ticketForm').reset();
+            }, 1000);
+        }
+
+        // Set minimum date picker to today
+        window.onload = function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('travelDate').setAttribute('min', today);
+            document.getElementById('travelDate').value = today;
+        };
+    </script>
+</body>
+</html>
